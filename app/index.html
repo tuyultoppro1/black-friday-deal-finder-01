@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridayFinds — Real Black Friday Deals, Checked Today</title>
+<meta name="description" content="16 real Black Friday deals from Best Buy, Amazon, Walmart and Target. Every price checked on 28 Nov 2026, with an honest verdict on whether each one is really a deal.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <h1 class="brand">Friday<span class="finder">Finds</span></h1>
+    <p class="tagline">Real Black Friday deals, checked today — not last week's prices, not inflated "was" prices.</p>
+    <p class="hero-stats">
+      <span><strong id="deal-total">16</strong> verified deals</span>
+      <span>4 stores</span>
+      <span>6 categories</span>
+      <span>Checked <strong id="checked-at">28 Nov 2026, 16:00 WIB</strong></span>
+    </p>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Find a deal">
+    <div class="controls-row">
+      <label class="field grow">Search deals
+        <input type="search" id="search" placeholder="Try “airpods”, “TV”, “Switch”… " autocomplete="off">
+      </label>
+      <label class="field">Category
+        <select id="category">
+          <option value="all">All categories</option>
+        </select>
+      </label>
+      <label class="field">Store
+        <select id="store">
+          <option value="all">All stores</option>
+        </select>
+      </label>
+      <label class="field">Min. discount
+        <select id="min-discount">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="field">Sort by
+        <select id="sort">
+          <option value="discount">Biggest discount first</option>
+          <option value="saved">Biggest saving first</option>
+          <option value="price-asc">Lowest price first</option>
+          <option value="price-desc">Highest price first</option>
+        </select>
+      </label>
+      <button type="button" id="reset-filters">Reset</button>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite">Showing all 16 verified deals</p>
+  </section>
+
+  <section class="grid" id="deal-grid" aria-label="Deals"></section>
+
+  <p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or lowering the minimum discount.</p>
+
+  <section class="method">
+    <h2>How we check a deal</h2>
+    <p>Every deal on this page was found and price-checked on 28 November 2026. Four Best Buy deals and two Target deals were read live from the store's own product page that day; the Amazon and Walmart deals were read from The Shortcut's Black Friday deals list (prices checked Friday afternoon, 27 Nov) and cross-checked against BeeBulletin's verified list of 28 Nov. Each card names its source, so you can check it yourself.</p>
+    <p>The verdict on each card is our honest read, not the store's:</p>
+    <ul>
+      <li><strong>True low</strong> — the lowest price we have seen for it, or a doorbuster cut of 50%+.</li>
+      <li><strong>Strong deal</strong> — a big, genuine saving on something worth buying.</li>
+      <li><strong>Decent deal</strong> — a real discount, but nothing to rush for.</li>
+      <li><strong>Routine sale</strong> — a small cut (under 10%) dressed up as a Black Friday event.</li>
+    </ul>
+    <p>Prices move fast on Black Friday weekend and stock runs out — the store link on each card is the product itself, so the price you see there is the one that counts.</p>
+  </section>
+</main>
+
+<footer>
+  <p>FridayFinds is an independent deal finder built for make.fun's Black Friday deal finder bounty. Prices were checked 28 Nov 2026 and may have changed since. Store names belong to their owners; links go straight to the store, with no affiliate redirect.</p>
+</footer>
+
+<noscript><p style="max-width:1100px;margin:16px auto;padding:0 20px;">This deal finder needs JavaScript to search and filter the deals.</p></noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

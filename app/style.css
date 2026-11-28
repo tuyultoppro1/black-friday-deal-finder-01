@@ -1,0 +1,249 @@
+/* FridayFinds — Black Friday deal finder. No web fonts, no remote assets:
+   every glyph is an inline SVG data URI drawn for this site. */
+
+* { box-sizing: border-box; }
+
+:root {
+  --ink: #17130a;
+  --muted: #6b6252;
+  --paper: #fffaf0;
+  --card: #ffffff;
+  --line: #e8ddc8;
+  --gold: #b8860b;
+  --gold-soft: #fdf3d0;
+  --red: #c2271c;
+  --green: #1d7a3d;
+  --amber: #8a5a00;
+  --blue: #1d4ed8;
+  --radius: 14px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+a { color: var(--blue); }
+
+/* ---------- header ---------- */
+
+.hero {
+  background: #17130a;
+  color: #fff8e6;
+  padding: 28px 20px 22px;
+  border-bottom: 5px solid var(--gold);
+}
+
+.hero-inner { max-width: 1100px; margin: 0 auto; }
+
+.brand {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.brand .finder { color: #f5c518; }
+
+.tagline { margin: 6px 0 0; color: #e8ddc8; font-size: 1.05rem; }
+
+.hero-stats {
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 0.95rem;
+  color: #f5c518;
+}
+
+.hero-stats strong { color: #ffffff; }
+
+/* ---------- controls ---------- */
+
+.controls {
+  max-width: 1100px;
+  margin: 18px auto 0;
+  padding: 0 20px;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.field.grow { flex: 1 1 220px; }
+
+input[type="search"], select {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  min-width: 0;
+}
+
+input[type="search"]:focus, select:focus {
+  outline: 3px solid #f5c518;
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 9px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 9px 14px;
+}
+
+button:hover { border-color: var(--gold); }
+
+.result-count {
+  margin: 12px 0 0;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ---------- deal grid ---------- */
+
+.grid {
+  max-width: 1100px;
+  margin: 12px auto 0;
+  padding: 0 20px 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 4px rgba(23, 19, 10, 0.07);
+}
+
+.card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+
+.card-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+
+.store-badge {
+  background: #17130a;
+  color: #f5c518;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.cat-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+.deal-name { font-size: 1.08rem; line-height: 1.3; margin: 10px 0 8px; }
+
+.prices { margin: 0; display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.sale { font-size: 1.65rem; font-weight: 800; color: var(--red); }
+.usual { color: var(--muted); text-decoration: line-through; font-size: 1rem; }
+.pct {
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.saved { margin: 4px 0 0; font-weight: 700; color: var(--green); }
+
+.verdict { margin: 10px 0 0; font-size: 0.93rem; background: var(--gold-soft); border-radius: 8px; padding: 8px 10px; }
+.verdict-true-low { border-left: 4px solid var(--green); }
+.verdict-strong { border-left: 4px solid var(--gold); }
+.verdict-decent { border-left: 4px solid var(--blue); }
+.verdict-routine { border-left: 4px solid #9a8f7a; }
+
+.checked { margin: 10px 0 0; font-size: 0.82rem; color: var(--muted); }
+.ends { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+
+.store-link {
+  margin-top: auto;
+  padding-top: 12px;
+  display: inline-block;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* ---------- category tiles (own SVG glyphs, data URIs) ---------- */
+
+.tile {
+  height: 92px;
+  background-color: #241d10;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 64px 64px;
+}
+
+.tile-tvs { background-color: #1d2a4a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='12' width='52' height='34' rx='3' fill='none' stroke='%23f5c518' stroke-width='4'/%3E%3Cpath d='M26 46h12M32 46v8' stroke='%23f5c518' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M14 22l8 8M50 22l-8 8' stroke='%23f5c518' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.tile-audio { background-color: #3d1d4e; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 40a20 20 0 0 1 40 0' fill='none' stroke='%23f5c518' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='8' y='38' width='12' height='16' rx='4' fill='%23f5c518'/%3E%3Crect x='44' y='38' width='12' height='16' rx='4' fill='%23f5c518'/%3E%3C/svg%3E"); }
+.tile-phones { background-color: #123f2c; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='20' y='6' width='24' height='52' rx='5' fill='none' stroke='%23f5c518' stroke-width='4'/%3E%3Cpath d='M28 12h8' stroke='%23f5c518' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='26' y='46' width='12' height='4' rx='2' fill='%23f5c518'/%3E%3C/svg%3E"); }
+.tile-gaming { background-color: #4a1d1d; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 22h36a10 10 0 0 1 9 14l-3 10a6 6 0 0 1-10 3l-4-4H22l-4 4a6 6 0 0 1-10-3l-3-10a10 10 0 0 1 9-14z' fill='none' stroke='%23f5c518' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M20 28v8M16 32h8' stroke='%23f5c518' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='29' r='2.6' fill='%23f5c518'/%3E%3Ccircle cx='49' cy='35' r='2.6' fill='%23f5c518'/%3E%3C/svg%3E"); }
+.tile-smart-home { background-color: #274b4a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 34L32 12l24 22' fill='none' stroke='%23f5c518' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 32v20h36V32' fill='none' stroke='%23f5c518' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='40' r='5' fill='%23f5c518'/%3E%3C/svg%3E"); }
+.tile-computing { background-color: #33302a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='12' width='40' height='28' rx='3' fill='none' stroke='%23f5c518' stroke-width='4'/%3E%3Cpath d='M6 48h52' stroke='%23f5c518' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M28 40v8' stroke='%23f5c518' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* ---------- empty state, method, footer ---------- */
+
+.empty {
+  max-width: 1100px;
+  margin: 8px auto 0;
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.method {
+  max-width: 1100px;
+  margin: 26px auto 0;
+  padding: 0 20px;
+}
+
+.method h2 { font-size: 1.25rem; margin: 0 0 8px; }
+.method p { margin: 6px 0; color: #3d3627; max-width: 72ch; }
+.method ul { margin: 6px 0; padding-left: 20px; color: #3d3627; }
+
+footer {
+  max-width: 1100px;
+  margin: 26px auto 0;
+  padding: 18px 20px 30px;
+  border-top: 1.5px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---------- phone layout ---------- */
+
+@media (max-width: 560px) {
+  .brand { font-size: 1.6rem; }
+  .tagline { font-size: 0.98rem; }
+  .grid { grid-template-columns: 1fr; }
+  .controls-row { flex-direction: column; align-items: stretch; }
+  .field.grow { flex-basis: auto; }
+  button { width: 100%; }
+  .sale { font-size: 1.5rem; }
+}
